@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentoria Hub — образовательные возможности и курсы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:opsz,wght@14..32,400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ============================================================
+       TOKENS
+       ============================================================ */
+    :root {
+      --bg: #F3F5FB;
+      --surface: #FFFFFF;
+      --surface-2: #EBEEF8;
+      --text: #14162B;
+      --text-secondary: #5B5F7A;
+      --border: #E1E4F0;
+      --primary: #1B1B45;
+      --primary-light: #33356E;
+      --accent: #FF5A36;
+      --accent-soft: #FFE2D7;
+      --mint: #1FAE93;
+      --mint-soft: #D8F3EC;
+      --gold: #F2A900;
+      --danger: #E5484D;
+      --radius: 18px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(20,22,43,0.07);
+      --shadow-lg: 0 24px 60px rgba(20,22,43,0.18);
+      --transition: .18s ease;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0E1020;
+      --surface: #171933;
+      --surface-2: #1F2240;
+      --text: #EEF0FB;
+      --text-secondary: #A6ABCB;
+      --border: #2B2E54;
+      --accent-soft: #3A2A2A;
+      --mint-soft: #163B34;
+      --shadow: 0 10px 30px rgba(0,0,0,0.4);
+      --shadow-lg: 0 24px 70px rgba(0,0,0,0.55);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+      transition: background var(--transition), color var(--transition);
+    }
+    h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+    a { color: var(--primary); text-decoration: none; }
+    [data-theme="dark"] a { color: #9FA6FF; }
+    .mono { font-family: var(--font-mono); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: .95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      transition: border var(--transition), background var(--transition), transform var(--transition);
+    }
+    input:focus, select:focus, textarea:focus, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+    }
+    button:hover { transform: translateY(-1px); opacity: .94; }
+    button:active { transform: translateY(0); }
+    button.secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: var(--surface-2); }
+    [data-theme="dark"] button.secondary { color: #fff; }
+    button.accent { background: var(--accent); }
+    button.ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      box-shadow: none;
+    }
+    button.ghost:hover { color: var(--accent); background: none; }
+    button.small { padding: 7px 12px; font-size: .82rem; }
+    button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .field-error {
+      color: var(--danger);
+      font-size: .78rem;
+      margin-top: -4px;
+      margin-bottom: 6px;
+      display: none;
+      font-weight: 500;
+    }
+    .field-error.show { display: block; }
+    input.invalid, select.invalid { border-color: var(--danger); }
+
+    /* ===== Header ===== */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(6px);
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: .88rem;
+      color: var(--text-secondary);
+      transition: .18s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .icon-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 7px 13px;
+      color: var(--text-secondary);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    .icon-toggle:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    /* ===== Hamburger (mobile) ===== */
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .hamburger:hover { background: var(--surface-2); transform: none; }
+    @media (max-width: 860px) {
+      .hamburger { display: block; }
+      nav { display: none; flex-direction: column; align-items: stretch; width: 100%; }
+      nav.open { display: flex; }
+      nav a { text-align: center; padding: 12px; }
+      header .container { flex-wrap: wrap; }
+    }
+
+    /* ===== Pages ===== */
+    .page { display: none; animation: fade .25s ease; }
+    .page.active { display: block; }
+    @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ===== Hero ===== */
+    .hero { padding: 54px 0 30px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      max-width: 760px;
+      margin: 0 auto;
+      line-height: 1.15;
+    }
+    .hero p.sub {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 18px auto 0;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .hero-ctas button {
+      padding: 13px 22px;
+      font-size: .96rem;
+      border-radius: 30px;
+    }
+
+    /* ===== Milestone path ===== */
+    .path-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 44px auto 0;
+      max-width: 760px;
+      flex-wrap: wrap;
+    }
+    .path-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex: 1;
+      min-width: 90px;
+    }
+    .path-node .circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--text-secondary);
+      z-index: 2;
+    }
+    .path-node.done .circle {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #fff;
+    }
+    .path-node.current .circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+    .path-node label {
+      font-size: .78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .path-node:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 19px;
+      left: 60%;
+      width: 80%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--border) 0 6px, transparent 6px 11px);
+      z-index: 1;
+    }
+    .path-node.done:not(:last-child)::after {
+      background: repeating-linear-gradient(90deg, var(--mint) 0 6px, transparent 6px 11px);
+    }
+
+    /* ===== Stat ticker ===== */
+    .stat-ticker {
+      display: flex;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      margin: 46px 0 8px;
+      padding: 22px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .stat-ticker .stat { text-align: center; }
+    .stat-ticker .stat .num {
+      font-family: var(--font-mono);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    [data-theme="dark"] .stat-ticker .stat .num { color: #9FA6FF; }
+    .stat-ticker .stat .label {
+      font-size: .78rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== Problem/solution ===== */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin: 30px 0;
+    }
+    .compare .col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .compare .col h4 {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare .col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: .92rem;
+      color: var(--text-secondary);
+    }
+    .compare .col ul li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .compare .col.before { border-top: 4px solid var(--text-secondary); }
+    .compare .col.after { border-top: 4px solid var(--mint); }
+
+    /* ===== Section heads ===== */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 46px 0 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-head h2 { font-size: 1.5rem; }
+    .section-head .hint {
+      font-size: .85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== Cards ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 30px;
+      margin-right: 6px;
+      letter-spacing: .02em;
+    }
+    .tag.format {
+      background: var(--surface-2);
+      color: var(--text-secondary);
+    }
+    .tag.soon {
+      background: var(--accent);
+    }
+    .card .meta {
+      font-size: .82rem;
+      color: var(--text-secondary);
+      margin: 10px 0 2px;
+      font-family: var(--font-mono);
+    }
+    .card .desc {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .card .reqs {
+      font-size: .78rem;
+      margin-top: 8px;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .card .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .card .actions .apply-btn {
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: .85rem;
+    }
+    .save-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      padding: 7px 10px;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .save-btn.saved {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* ===== Filters ===== */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+      align-items: center;
+    }
+    .filters select, .filters input {
+      padding: 9px 14px;
+      border-radius: 30px;
+      min-width: 130px;
+    }
+    .filters input[type="text"] { min-width: 220px; }
+
+    /* ===== Course cards / detail ===== */
+    .course-level {
+      font-weight: 700;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .lesson-row {
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin: 12px 0;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    .lesson-row h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+    .lesson-row .lesson-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 9px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-bar .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mint), #5BD9C4);
+      width: 0%;
+      transition: width .4s ease;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #000;
+    }
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ===== Dashboard ===== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .dashboard-grid .full { grid-column: 1 / -1; }
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .dash-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+    }
+    .mini-row:last-child { border-bottom: none; }
+    .deadline-soon {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* Roadmap timeline */
+    .roadmap-track {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      padding: 10px 4px 18px;
+    }
+    .roadmap-stop {
+      flex: 1;
+      min-width: 200px;
+      border-left: 3px solid var(--border);
+      padding: 0 18px 18px 18px;
+      position: relative;
+    }
+    .roadmap-stop::before {
+      content: '';
+      position: absolute;
+      left: -9px;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--border);
+    }
+    .roadmap-stop.active::before {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .roadmap-stop.complete::before {
+      border-color: var(--mint);
+      background: var(--mint);
+    }
+    .roadmap-stop h4 {
+      font-family: var(--font-mono);
+      font-size: .85rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .roadmap-stop ul {
+      list-style: none;
+      font-size: .86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--text-secondary);
+    }
+    .roadmap-stop ul li::before { content: '→ '; color: var(--accent); font-weight: 700; }
+
+    /* Leaderboard */
+    .leaderboard-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .leaderboard-row.me {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .leaderboard-row .rank {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 30px;
+      color: var(--text-secondary);
+    }
+    .leaderboard-row .rank.top { color: var(--gold); font-size: 1.1rem; }
+    .leaderboard-row .name { flex: 1; font-weight: 600; }
+    .leaderboard-row .pts {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--mint);
+    }
+
+    /* ===== Admin ===== */
+    .admin-form {
+      background: var(--surface);
+      padding: 22px;
+      border-radius: var(--radius);
+      margin: 18px 0;
+      border: 1px solid var(--border);
+    }
+    .admin-form input, .admin-form textarea, .admin-form select {
+      width: 100%;
+      margin: 6px 0;
+    }
+    .admin-form .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .admin-form h3 { margin-bottom: 6px; }
+    .admin-form h4 {
+      margin-top: 14px;
+      font-size: .9rem;
+      color: var(--text-secondary);
+    }
+    .lesson-edit {
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+    .lesson-edit .qrow {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lesson-edit .qrow input { flex: 1; min-width: 120px; }
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 11px 0;
+      font-size: .92rem;
+    }
+    .stats-pills {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .stats-pills span {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: .86rem;
+    }
+    .stats-pills strong {
+      font-family: var(--font-mono);
+      color: var(--accent);
+    }
+
+    /* ===== Modal (generic) ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,11,25,.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--surface);
+      max-width: 540px;
+      width: 100%;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalIn .22s ease;
+    }
+    @keyframes modalIn {
+      from { opacity:0; transform:translateY(10px) scale(.98); }
+      to { opacity:1; transform:translateY(0) scale(1); }
+    }
+    .modal h2 { margin-bottom: 14px; }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      font-size: 1.2rem;
+      padding: 4px 8px;
+      box-shadow: none;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .chip {
+      padding: 7px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: .18s;
+      font-size: .86rem;
+      font-weight: 500;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 30px;
+    }
+    .tabs button {
+      flex: 1;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 26px;
+      font-size: .85rem;
+    }
+    .tabs button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .quiz-q {
+      margin: 14px 0;
+      padding: 14px;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+    }
+    .quiz-q .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+    .quiz-q .opt input { width: auto; margin: 0; }
+
+    /* Certificate */
+    .certificate {
+      border: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 34px;
+      text-align: center;
+      background: linear-gradient(160deg, var(--surface), var(--surface-2));
+    }
+    .certificate .seal { font-size: 2.6rem; margin-bottom: 10px; }
+    .certificate h2 { font-size: 1.5rem; }
+    .certificate .name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin: 14px 0 6px;
+    }
+    .certificate .meta {
+      color: var(--text-secondary);
+      font-size: .86rem;
+      margin-top: 6px;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      .certificate-print, .certificate-print * { visibility: visible; }
+      .certificate-print { position: absolute; top: 0; left: 0; width: 100%; padding: 40px; }
+    }
+
+    /* ===== Toasts ===== */
+    #toastContainer {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: var(--primary);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 30px;
+      box-shadow: var(--shadow-lg);
+      font-size: .88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn .25s ease;
+      max-width: 320px;
+    }
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--mint); }
+    @keyframes toastIn {
+      from { opacity:0; transform:translateX(-16px); }
+      to { opacity:1; transform:translateX(0); }
+    }
+
+    /* ===== AI assistant ===== */
+    .chat-fab {
+      border-radius: 50%;
+      width: 58px;
+      height: 58px;
+      font-size: 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+    }
+    #chatBox {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      width: 320px;
+      max-width: 90vw;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    #chatMessages {
+      height: 230px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      font-size: .86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-msg {
+      padding: 9px 13px;
+      border-radius: 14px;
+      max-width: 85%;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+    }
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2);
+    }
+    #chatInputRow {
+      display: flex;
+      gap: 8px;
+    }
+    #chatInput { flex:1; min-width:0; }
+
+    footer.app-footer {
+      margin-top: 60px;
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: .84rem;
+    }
+
+    @media (max-width: 860px) {
+      .dashboard-grid, .compare { grid-template-columns: 1fr; }
+      .admin-form .row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 2.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo"><span class="dot"></span>Mentoria<span style="color:var(--accent)">Hub</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Меню"><i class="fas fa-bars"></i></button>
+    <nav id="mainNav">
+      <a href="#" data-page="main" class="active" data-i18n="nav.main">Главная</a>
+      <a href="#" data-page="catalog" data-i18n="nav.catalog">Возможности</a>
+      <a href="#" data-page="courses" data-i18n="nav.courses">Курсы</a>
+      <a href="#" data-page="leaderboard" data-i18n="nav.leaderboard">Рейтинг</a>
+      <a href="#" data-page="dashboard" id="dashboardLink" style="display:none;" data-i18n="nav.dashboard">Кабинет</a>
+      <a href="#" data-page="admin" data-i18n="nav.admin">Админ</a>
+      <button class="icon-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <button class="icon-toggle" id="langToggle">RU</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ========== MAIN ========== -->
+  <div id="page-main" class="page active">
+    <div class="hero">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Цифровой хаб Mentoria</span>
+      <h1 data-i18n="hero.title">Все образовательные возможности и курсы Mentoria — в одном месте</h1>
+      <p class="sub" data-i18n="hero.sub">Учись в своём темпе, открывай олимпиады, хакатоны, стажировки и стипендии — где бы ты ни находился и в каком бы часовом поясе ни жил.</p>
+      <div class="hero-ctas">
+        <button class="accent" onclick="navigate('catalog')"><i class="fas fa-compass"></i> <span data-i18n="hero.cta1">Найти возможности</span></button>
+        <button class="secondary" onclick="navigate('courses')"><i class="fas fa-graduation-cap"></i> <span data-i18n="hero.cta2">Начать обучение</span></button>
+        <button class="secondary" id="joinBtn"><i class="fas fa-user-plus"></i> <span data-i18n="hero.cta3">Войти / Присоединиться</span></button>
+      </div>
+
+      <div class="path-strip" id="heroPathStrip"></div>
+    </div>
+
+    <div class="stat-ticker">
+      <div class="stat"><div class="num">1 200+</div><div class="label" data-i18n="stat.students">учеников на платформе</div></div>
+      <div class="stat"><div class="num">5</div><div class="label" data-i18n="stat.tz">часовых поясов охвачено</div></div>
+      <div class="stat"><div class="num" id="statOppCount">15</div><div class="label" data-i18n="stat.opps">актуальных возможностей</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="label" data-i18n="stat.access">доступ без живых занятий</div></div>
+    </div>
+
+    <div class="section-head"><h2 data-i18n="impact.title">Зачем Mentoria переходит в цифровой формат</h2></div>
+    <div class="compare">
+      <div class="col before">
+        <h4>📵 <span data-i18n="impact.before.title">Сейчас: Telegram + живые занятия</span></h4>
+        <ul id="impactBefore"></ul>
+      </div>
+      <div class="col after">
+        <h4>🚀 <span data-i18n="impact.after.title">С Mentoria Hub</span></h4>
+        <ul id="impactAfter"></ul>
+      </div>
+    </div>
+
+    <div class="section-head"><h2 data-i18n="recs.title">🔥 Рекомендуем для вас</h2><span class="hint" data-i18n="recs.hint">на основе вашего профиля</span></div>
+    <div id="mainRecommendations" class="card-grid"></div>
+
+    <footer class="app-footer">Mentoria Hub · MVP для хакатона · сделано с заботой об учениках 8–11 классов</footer>
+  </div>
+
+  <!-- ========== CATALOG ========== -->
+  <div id="page-catalog" class="page">
+    <div class="section-head"><h2 data-i18n="catalog.title">Все возможности</h2><span class="hint mono" id="catalogCount"></span></div>
+    <div class="filters">
+      <input type="text" id="catalogSearch" data-i18n-ph="catalog.search" placeholder="Поиск по названию или описанию..." />
+      <select id="filterCategory"><option value="" data-i18n="catalog.allCats">Все категории</option></select>
+      <select id="filterGrade"><option value="" data-i18n="catalog.allGrades">Все классы</option><option>8</option><option>9</option><option>10</option><option>11</option></select>
+      <select id="filterFormat"><option value="" data-i18n="catalog.allFormats">Все форматы</option><option>онлайн</option><option>офлайн</option><option>гибрид</option></select>
+      <select id="sortOpp">
+        <option value="default" data-i18n="catalog.sortDefault">Сортировка: по умолчанию</option>
+        <option value="deadline" data-i18n="catalog.sortDeadline">Сортировка: скоро заканчиваются</option>
+      </select>
+      <button id="clearFilters" class="secondary" data-i18n="catalog.clear">Сбросить</button>
+    </div>
+    <div id="catalogGrid" class="card-grid"></div>
+  </div>
+
+  <!-- ========== COURSES ========== -->
+  <div id="page-courses" class="page">
+    <div class="section-head"><h2 data-i18n="courses.title">Курсы Mentoria</h2><span class="hint" data-i18n="courses.hint">видео + материалы + тест на каждом уроке</span></div>
+    <div id="coursesList" class="card-grid"></div>
+    <div id="courseDetail" style="display:none; margin-top:26px;">
+      <button class="secondary" onclick="closeCourseDetail()">← <span data-i18n="courses.back">Назад к курсам</span></button>
+      <div id="courseDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== LEADERBOARD ========== -->
+  <div id="page-leaderboard" class="page">
+    <div class="section-head"><h2 data-i18n="lb.title">🏆 Рейтинг учеников</h2><span class="hint" data-i18n="lb.hint">баллы за пройденные уроки и тесты</span></div>
+    <div id="leaderboardList"></div>
+  </div>
+
+  <!-- ========== DASHBOARD ========== -->
+  <div id="page-dashboard" class="page">
+    <h2 id="dashboardGreeting" data-i18n="dash.guest">Войдите, чтобы увидеть личный кабинет.</h2>
+    <div class="dashboard-grid">
+      <div class="dash-card full">
+        <h3>📊 <span data-i18n="dash.myCourses">Мои курсы</span></h3>
+        <div id="dashboardProgress"></div>
+      </div>
+      <div class="dash-card">
+        <h3><i class="fas fa-heart"></i> <span data-i18n="dash.saved">Сохранённые возможности</span></h3>
+        <div id="dashboardSaved"></div>
+      </div>
+      <div class="dash-card">
+        <h3><i class="fas fa-calendar-alt"></i> <span data-i18n="dash.deadlines">Ближайшие дедлайны</span></h3>
+        <div id="dashboardDeadlines"></div>
+        <button class="secondary small" id="icsExportBtn" style="margin-top:10px;"><i class="fas fa-file-export"></i> <span data-i18n="dash.exportIcs">Экспорт в календарь (.ics)</span></button>
+      </div>
+      <div class="dash-card full">
+        <h3>💡 <span data-i18n="dash.recs">Рекомендации для вас</span></h3>
+        <div id="dashboardRecommendations" class="card-grid"></div>
+      </div>
+      <div class="dash-card full">
+        <h3>🗺️ <span data-i18n="dash.roadmap">Roadmap: 8 → 11 класс</span></h3>
+        <div id="roadmapContainer" class="roadmap-track"></div>
+      </div>
+      <button id="logoutBtn" class="secondary" style="grid-column:1/-1; justify-self:start;" data-i18n="dash.logout">Выйти</button>
+    </div>
+  </div>
+
+  <!-- ========== ADMIN ========== -->
+  <div id="page-admin" class="page">
+    <h2 data-i18n="admin.title">Админ-панель</h2>
+    <div id="adminLogin" style="max-width:380px; margin:20px 0; display:flex; flex-direction:column; gap:8px;">
+      <input type="text" id="adminUser" placeholder="Логин" />
+      <input type="password" id="adminPass" placeholder="Пароль" />
+      <button id="adminLoginBtn" data-i18n="admin.login">Войти</button>
+      <span id="adminError" style="color:var(--danger); font-size:.85rem;"></span>
+      <span style="font-size:.78rem; color:var(--text-secondary);">Подсказка для демо: admin / mentoria2026</span>
+    </div>
+    <div id="adminPanel" style="display:none;">
+      <div class="stats-pills" id="adminStats"></div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; margin:18px 0;">
+        <button id="adminAddOppBtn">➕ Добавить возможность</button>
+        <button id="adminAddCourseBtn">➕ Добавить курс</button>
+        <button class="secondary" id="adminLogoutBtn">Выйти из админки</button>
+      </div>
+
+      <div id="adminOppForm" class="admin-form" style="display:none;">
+        <h3>Новая возможность</h3>
+        <input id="oppTitle" placeholder="Название *" />
+        <span class="field-error" id="err-oppTitle">Введите название (мин. 3 символа)</span>
+        <div class="row">
+          <select id="oppCategory"><option>Олимпиада</option><option>Хакатон</option><option>Летняя школа</option><option>Стажировка</option><option>Стипендия</option><option>Конкурс</option></select>
+          <select id="oppFormat"><option>онлайн</option><option>офлайн</option><option>гибрид</option></select>
+        </div>
+        <input id="oppDeadline" type="date" />
+        <span class="field-error" id="err-oppDeadline">Укажите дедлайн</span>
+        <textarea id="oppDesc" placeholder="Описание *" rows="2"></textarea>
+        <span class="field-error" id="err-oppDesc">Добавьте краткое описание</span>
+        <input id="oppRequirements" placeholder="Требования (например: 9-11 класс)" />
+        <input id="oppLink" placeholder="Ссылка для заявки (https://...)" />
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button id="oppSaveBtn">Сохранить</button>
+          <button class="secondary" type="button" onclick="document.getElementById('adminOppForm').style.display='none'">Отмена</button>
+        </div>
+      </div>
+
+      <div id="adminCourseForm" class="admin-form" style="display:none;">
+        <h3>Новый курс</h3>
+        <input id="courseTitle" placeholder="Название курса *" />
+        <span class="field-error" id="err-courseTitle">Введите название курса</span>
+        <select id="courseLevel"><option>Начальный</option><option>Средний</option><option>Продвинутый</option></select>
+        <textarea id="courseDesc" placeholder="Описание *" rows="2"></textarea>
+        <span class="field-error" id="err-courseDesc">Добавьте описание</span>
+        <h4>Уроки (название, видео ID, материалы, 1 тестовый вопрос)</h4>
+        <div id="lessonList"></div>
+        <button type="button" class="secondary" id="addLessonBtn">+ Добавить урок</button>
+        <div style="display:flex; gap:10px; margin-top:14px;">
+          <button id="courseSaveBtn">Сохранить курс</button>
+          <button class="secondary" type="button" onclick="document.getElementById('adminCourseForm').style.display='none'">Отмена</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:30px;">Управление возможностями</h3>
+      <div id="adminOppList"></div>
+      <h3 style="margin-top:30px;">Управление курсами</h3>
+      <div id="adminCourseList"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== AUTH MODAL (onboarding + login) ===== -->
+<div id="authModal" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+    <h2 data-i18n="auth.title">Добро пожаловать в Mentoria Hub!</h2>
+    <div class="tabs">
+      <button id="tabRegister" class="active" type="button">Я здесь впервые</button>
+      <button id="tabLogin" type="button">У меня уже есть профиль</button>
+    </div>
+
+    <div id="registerTab">
+      <label style="font-size:.85rem; font-weight:600;">Как вас зовут?</label>
+      <input type="text" id="onbName" placeholder="Имя" />
+      <span class="field-error" id="err-onbName">Введите имя (мин. 2 буквы)</span>
+
+      <label style="font-size:.85rem; font-weight:600;">Класс</label>
+      <select id="onbGrade"><option>8</option><option>9</option><option>10</option><option>11</option></select>
+
+      <div style="font-size:.85rem; font-weight:600; margin-top:10px;">Интересы</div>
+      <div class="chip-group" id="onbInterests">
+        <span class="chip" data-value="Бизнес">Бизнес</span>
+        <span class="chip" data-value="STEM">STEM</span>
+        <span class="chip" data-value="IT">IT</span>
+        <span class="chip" data-value="Наука">Наука</span>
+        <span class="chip" data-value="Социальное влияние">Соц. влияние</span>
+        <span class="chip" data-value="Финансы">Финансы</span>
+        <span class="chip" data-value="Языки">Языки</span>
+        <span class="chip" data-value="Поступление">Поступление в вуз</span>
+      </div>
+      <span class="field-error" id="err-onbInterests">Выберите хотя бы один интерес</span>
+
+      <div style="font-size:.85rem; font-weight:600; margin-top:4px;">Цели</div>
+      <div class="chip-group" id="onbGoals">
+        <span class="chip" data-value="Подготовка к ЕНТ/СОЧ">ЕНТ/СОЧ</span>
+        <span class="chip" data-value="Олимпиады">Олимпиады</span>
+        <span class="chip" data-value="Поступление за рубеж">Поступление за рубеж</span>
+        <span class="chip" data-value="Развитие навыков">Развитие навыков</span>
+      </div>
+      <span class="field-error" id="err-onbGoals">Выберите хотя бы одну цель</span>
+
+      <button id="onbSubmit" style="width:100%; margin-top:16px;">Продолжить</button>
+    </div>
+
+    <div id="loginTab" style="display:none;">
+      <label style="font-size:.85rem; font-weight:600;">Выберите свой профиль</label>
+      <select id="loginUserSelect" style="width:100%;"></select>
+      <span class="field-error" id="err-loginUser">Профили не найдены — зарегистрируйтесь</span>
+      <button id="loginSubmit" style="width:100%; margin-top:16px;">Войти</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GENERIC APP MODAL ===== -->
+<div id="appModal" class="modal-overlay">
+  <div class="modal" id="appModalContent" style="max-width:600px;">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div id="appModalBody"></div>
+  </div>
+</div>
+
+<!-- ===== TOASTS ===== -->
+<div id="toastContainer"></div>
+
+<!-- ===== AI ASSISTANT ===== -->
+<div style="position:fixed; bottom:20px; right:20px; z-index:200; display:flex; flex-direction:column; align-items:flex-end;">
+  <div id="chatBox" style="display:none;">
+    <div style="font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:8px;"><i class="fas fa-robot" style="color:var(--accent)"></i> AI-помощник Mentoria</div>
+    <div id="chatMessages"></div>
+    <div id="chatInputRow">
+      <input id="chatInput" placeholder="Спросите о рекомендациях..." />
+      <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chat-fab" id="chatToggle"><i class="fas fa-robot"></i></button>
+</div>
+
+<script>
+/* ============================================================
+   I18N  (дополнено новыми фразами)
+   ============================================================ */
+const I18N = {
+  ru: {
+    'nav.main':'Главная','nav.catalog':'Возможности','nav.courses':'Курсы','nav.leaderboard':'Рейтинг','nav.dashboard':'Кабинет','nav.admin':'Админ',
+    'hero.eyebrow':'Цифровой хаб Mentoria',
+    'hero.title':'Все образовательные возможности и курсы Mentoria — в одном месте',
+    'hero.sub':'Учись в своём темпе, открывай олимпиады, хакатоны, стажировки и стипендии — где бы ты ни находился и в каком бы часовом поясе ни жил.',
+    'hero.cta1':'Найти возможности','hero.cta2':'Начать обучение','hero.cta3':'Войти / Присоединиться',
+    'stat.students':'учеников на платформе','stat.tz':'часовых поясов охвачено','stat.opps':'актуальных возможностей','stat.access':'доступ без живых занятий',
+    'impact.title':'Зачем Mentoria переходит в цифровой формат',
+    'impact.before.title':'Сейчас: Telegram + живые занятия',
+    'impact.after.title':'С Mentoria Hub',
+    'recs.title':'🔥 Рекомендуем для вас','recs.hint':'на основе вашего профиля',
+    'catalog.title':'Все возможности','catalog.search':'Поиск по названию или описанию...','catalog.allCats':'Все категории','catalog.allGrades':'Все классы','catalog.allFormats':'Все форматы','catalog.sortDefault':'Сортировка: по умолчанию','catalog.sortDeadline':'Сортировка: скоро заканчиваются','catalog.clear':'Сбросить',
+    'courses.title':'Курсы Mentoria','courses.hint':'видео + материалы + тест на каждом уроке','courses.back':'Назад к курсам',
+    'lb.title':'🏆 Рейтинг учеников','lb.hint':'баллы за пройденные уроки и тесты',
+    'dash.guest':'Войдите, чтобы увидеть личный кабинет.','dash.myCourses':'Мои курсы','dash.saved':'Сохранённые возможности','dash.deadlines':'Ближайшие дедлайны','dash.exportIcs':'Экспорт в календарь (.ics)','dash.recs':'Рекомендации для вас','dash.roadmap':'Roadmap: 8 → 11 класс','dash.logout':'Выйти',
+    'admin.title':'Админ-панель','admin.login':'Войти',
+    'auth.title':'Добро пожаловать в Mentoria Hub!'
+  },
+  en: {
+    'nav.main':'Home','nav.catalog':'Opportunities','nav.courses':'Courses','nav.leaderboard':'Leaderboard','nav.dashboard':'Dashboard','nav.admin':'Admin',
+    'hero.eyebrow':'Mentoria digital hub',
+    'hero.title':'Every Mentoria opportunity and course — in one place',
+    'hero.sub':'Learn at your own pace and discover olympiads, hackathons, internships and scholarships — wherever you are, in any timezone.',
+    'hero.cta1':'Find opportunities','hero.cta2':'Start learning','hero.cta3':'Sign in / Join',
+    'stat.students':'students on the platform','stat.tz':'time zones reached','stat.opps':'active opportunities','stat.access':'access without live classes',
+    'impact.title':'Why Mentoria is going digital',
+    'impact.before.title':'Today: Telegram + live classes',
+    'impact.after.title':'With Mentoria Hub',
+    'recs.title':'🔥 Recommended for you','recs.hint':'based on your profile',
+    'catalog.title':'All opportunities','catalog.search':'Search by title or description...','catalog.allCats':'All categories','catalog.allGrades':'All grades','catalog.allFormats':'All formats','catalog.sortDefault':'Sort: default','catalog.sortDeadline':'Sort: closing soon','catalog.clear':'Clear',
+    'courses.title':'Mentoria courses','courses.hint':'video + materials + quiz in every lesson','courses.back':'Back to courses',
+    'lb.title':'🏆 Student leaderboard','lb.hint':'points for completed lessons and quizzes',
+    'dash.guest':'Sign in to see your dashboard.','dash.myCourses':'My courses','dash.saved':'Saved opportunities','dash.deadlines':'Upcoming deadlines','dash.exportIcs':'Export to calendar (.ics)','dash.recs':'Recommended for you','dash.roadmap':'Roadmap: grade 8 → 11','dash.logout':'Log out',
+    'admin.title':'Admin panel','admin.login':'Sign in',
+    'auth.title':'Welcome to Mentoria Hub!'
+  },
+  kz: {
+    'nav.main':'Басты бет','nav.catalog':'Мүмкіндіктер','nav.courses':'Курстар','nav.leaderboard':'Рейтинг','nav.dashboard':'Кабинет','nav.admin':'Әкімші',
+    'hero.eyebrow':'Mentoria цифрлық хабы',
+    'hero.title':'Mentoria-ның барлық білім мүмкіндіктері мен курстары — бір жерде',
+    'hero.sub':'Өз қарқыныңызда оқыңыз, олимпиадаларды, хакатондарды, тағылымдамаларды және стипендияларды қай жерде, қай уақыт белдеуінде болсаңыз да тауып алыңыз.',
+    'hero.cta1':'Мүмкіндіктерді табу','hero.cta2':'Оқуды бастау','hero.cta3':'Кіру / Қосылу',
+    'stat.students':'платформадағы оқушылар','stat.tz':'уақыт белдеуі қамтылды','stat.opps':'белсенді мүмкіндіктер','stat.access':'тірі сабақсыз қолжетімділік',
+    'impact.title':'Mentoria неге цифрлық форматқа көшеді',
+    'impact.before.title':'Қазір: Telegram + тірі сабақтар',
+    'impact.after.title':'Mentoria Hub арқылы',
+    'recs.title':'🔥 Сізге ұсынылады','recs.hint':'профиліңіз негізінде',
+    'catalog.title':'Барлық мүмкіндіктер','catalog.search':'Атауы немесе сипаттамасы бойынша іздеу...','catalog.allCats':'Барлық санаттар','catalog.allGrades':'Барлық сыныптар','catalog.allFormats':'Барлық форматтар','catalog.sortDefault':'Сұрыптау: әдепкі','catalog.sortDeadline':'Сұрыптау: мерзімі жақын','catalog.clear':'Тазарту',
+    'courses.title':'Mentoria курстары','courses.hint':'әр сабақта видео + материал + тест','courses.back':'Курстарға оралу',
+    'lb.title':'🏆 Оқушылар рейтингі','lb.hint':'аяқталған сабақтар мен тесттер үшін ұпайлар',
+    'dash.guest':'Жеке кабинетті көру үшін кіріңіз.','dash.myCourses':'Менің курстарым','dash.saved':'Сақталған мүмкіндіктер','dash.deadlines':'Жақын мерзімдер','dash.exportIcs':'Күнтізбеге экспорт (.ics)','dash.recs':'Сізге ұсыныстар','dash.roadmap':'Roadmap: 8 → 11 сынып','dash.logout':'Шығу',
+    'admin.title':'Әкімші панелі','admin.login':'Кіру',
+    'auth.title':'Mentoria Hub-қа қош келдіңіз!'
+  }
+};
+let currentLang = localStorage.getItem('mentoria_lang') || 'ru';
+
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const dict = I18N[currentLang] || I18N.ru;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    const dict = I18N[currentLang] || I18N.ru;
+    if (dict[key]) el.setAttribute('placeholder', dict[key]);
+  });
+  document.getElementById('langToggle').textContent = currentLang.toUpperCase();
+  renderImpactLists();
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  const order = ['ru','en','kz'];
+  currentLang = order[(order.indexOf(currentLang) + 1) % order.length];
+  localStorage.setItem('mentoria_lang', currentLang);
+  applyI18n();
+});
+
+function renderImpactLists() {
+  const before = {
+    ru: ['Live-сессии привязаны к одному часовому поясу','Менторы физически не могут обработать рост числа учеников','Возможности теряются в потоке сообщений Telegram','Нет данных о прогрессе и вовлечённости учеников'],
+    en: ['Live sessions are tied to a single time zone','Mentors can\'t manually scale to more students','Opportunities get lost in the Telegram feed','No data on student progress or engagement'],
+    kz: ['Тірі сабақтар бір уақыт белдеуіне байланады','Менторлар оқушылар санының өсуіне қолмен үлгермейді','Мүмкіндіктер Telegram ағынында жоғалады','Оқушылардың прогресі туралы дерек жоқ']
+  };
+  const after = {
+    ru: ['Асинхронные уроки доступны 24/7 из любой точки мира','Каталог и курсы масштабируются без участия менторов','Умные рекомендации и поиск находят нужное за секунды','Дашборд и админ-панель показывают рост в реальном времени'],
+    en: ['Async lessons are available 24/7 from anywhere','The catalog and courses scale without extra mentor time','Smart search and recommendations surface what matters','Dashboards show real-time growth for the team'],
+    kz: ['Асинхронды сабақтар әлемнің кез келген жерінен 24/7 қолжетімді','Каталог пен курстар менторсыз масштабталады','Ақылды ұсыныстар мен іздеу қажеттіні бірден табады','Дашборд пен әкімші панелі өсімді нақты уақытта көрсетеді']
+  };
+  document.getElementById('impactBefore').innerHTML = before[currentLang].map(t => `<li>✗ ${t}</li>`).join('');
+  document.getElementById('impactAfter').innerHTML = after[currentLang].map(t => `<li>✓ ${t}</li>`).join('');
+}
+
+/* ============================================================
+   DATA LAYER (localStorage)
+   ============================================================ */
+const STORAGE_KEY = 'mentoria_data_v3';
+
+function getDefaultData() {
+  return {
+    users: [],
+    currentUserId: null,
+    opportunities: [
+      { id:'o1', title:'Хакатон TechStars 2026', category:'Хакатон', format:'онлайн', deadline:'2026-07-15', description:'48-часовой хакатон: создай digital-продукт и выиграй грант на развитие проекта.', requirements:'8-11 класс, базовый Python/JS', link:'#', tags:['IT','Бизнес'] },
+      { id:'o2', title:'Республиканская олимпиада по математике', category:'Олимпиада', format:'офлайн', deadline:'2026-08-01', description:'Областной и республиканский этапы для сильных математиков.', requirements:'9-11 класс', link:'#', tags:['STEM','Наука'] },
+      { id:'o3', title:'Летняя школа программирования CodeCamp', category:'Летняя школа', format:'онлайн', deadline:'2026-06-30', description:'10-дневный интенсив по алгоритмам и веб-разработке.', requirements:'10-11 класс', link:'#', tags:['IT','STEM'] },
+      { id:'o4', title:'Стажировка в IT-компании DataWave', category:'Стажировка', format:'гибрид', deadline:'2026-07-20', description:'Реальные задачи в продуктовой команде под руководством наставника.', requirements:'11 класс, Python/JS', link:'#', tags:['IT'] },
+      { id:'o5', title:'Стипендия фонда «Болашак Junior»', category:'Стипендия', format:'онлайн', deadline:'2026-09-01', description:'Финансовая поддержка для лидеров в STEM и социальных инициативах.', requirements:'10-11 класс, эссе', link:'#', tags:['Финансы','Поступление'] },
+      { id:'o6', title:'Social Impact Challenge', category:'Конкурс', format:'гибрид', deadline:'2026-08-15', description:'Команда школьников решает реальную социальную проблему региона.', requirements:'8-11 класс', link:'#', tags:['Социальное влияние'] },
+      { id:'o7', title:'Олимпиада «Физтех Junior»', category:'Олимпиада', format:'офлайн', deadline:'2026-10-01', description:'Олимпиада по физике для учеников старших классов.', requirements:'9-11 класс', link:'#', tags:['STEM','Наука'] },
+      { id:'o8', title:'Летняя школа предпринимательства Young CEO', category:'Летняя школа', format:'онлайн', deadline:'2026-07-10', description:'Создай свой стартап и презентуй его инвесторам за 5 дней.', requirements:'8-11 класс', link:'#', tags:['Бизнес','Финансы'] },
+      { id:'o9', title:'Стажировка в Halyk Bank', category:'Стажировка', format:'офлайн', deadline:'2026-08-20', description:'Знакомство с банковской аналитикой и финансовым моделированием.', requirements:'10-11 класс', link:'#', tags:['Финансы','Бизнес'] },
+      { id:'o10', title:'Стипендия «Будущие инженеры Казахстана»', category:'Стипендия', format:'онлайн', deadline:'2026-09-15', description:'Поддержка для поступающих на инженерные и технические специальности.', requirements:'11 класс', link:'#', tags:['STEM','Поступление'] },
+      { id:'o11', title:'Хакатон AI for Good', category:'Хакатон', format:'онлайн', deadline:'2026-11-05', description:'Создай AI-решение для образования, здоровья или экологии.', requirements:'9-11 класс, интерес к ИИ', link:'#', tags:['IT','Социальное влияние'] },
+      { id:'o12', title:'Олимпиада по химии', category:'Олимпиада', format:'офлайн', deadline:'2026-10-20', description:'Городской этап олимпиады по химии.', requirements:'9-11 класс', link:'#', tags:['STEM','Наука'] },
+      { id:'o13', title:'Летняя языковая школа в Кембридже', category:'Летняя школа', format:'офлайн', deadline:'2026-06-25', description:'Двухнедельная программа английского языка и культурный обмен.', requirements:'10-11 класс, английский B2+', link:'#', tags:['Языки','Поступление'] },
+      { id:'o14', title:'Стажировка в международном отделе МИД', category:'Стажировка', format:'гибрид', deadline:'2026-09-30', description:'Практика в сфере международных отношений и дипломатии.', requirements:'11 класс', link:'#', tags:['Языки','Социальное влияние'] },
+      { id:'o15', title:'Конкурс эссе «Поступление в Лигу плюща»', category:'Конкурс', format:'онлайн', deadline:'2026-11-20', description:'Лучшие эссе получают консультацию по поступлению в топовые вузы США.', requirements:'10-11 класс', link:'#', tags:['Поступление','Языки'] }
+    ],
+    courses: [
+      { id:'c1', title:'Основы математики', level:'Начальный', tags:['STEM','Наука'], description:'Повторение алгебры и геометрии для 8-9 классов.', lessons: [
+        { id:'c1l1', title:'Числа и выражения', video:'dQw4w9WgXcQ', materials:'Конспект: натуральные, целые и рациональные числа; порядок операций.', quiz:[{ q:'Чему равно 2+2×2?', options:['8','6','4'], correct:1 },{ q:'Какое число является простым?', options:['9','7','8'], correct:1 }] },
+        { id:'c1l2', title:'Уравнения', video:'dQw4w9WgXcQ', materials:'Конспект: линейные уравнения и способы их решения.', quiz:[{ q:'x+3=7, чему равен x?', options:['3','4','5'], correct:1 },{ q:'2x=10, чему равен x?', options:['4','5','6'], correct:1 }] },
+        { id:'c1l3', title:'Функции', video:'dQw4w9WgXcQ', materials:'Конспект: линейная функция y=kx+b и её график.', quiz:[{ q:'В функции y=kx+b, что такое k?', options:['угловой коэффициент','свободный член','аргумент'], correct:0 },{ q:'График линейной функции — это...', options:['парабола','прямая','окружность'], correct:1 }] },
+        { id:'c1l4', title:'Геометрия: основы', video:'dQw4w9WgXcQ', materials:'Конспект: площадь треугольника и теорема Пифагора.', quiz:[{ q:'Сумма углов треугольника равна', options:['90°','180°','360°'], correct:1 },{ q:'a²+b²=?', options:['c','c²','2c'], correct:1 }] }
+      ]},
+      { id:'c2', title:'Английский для IELTS', level:'Средний', tags:['Языки'], description:'Подготовка к IELTS и академическому письму.', lessons: [
+        { id:'c2l1', title:'Academic Vocabulary', video:'dQw4w9WgXcQ', materials:'Список из 30 академических слов с примерами.', quiz:[{ q:'Synonym of "important"?', options:['minor','major','trivial'], correct:1 },{ q:'Synonym of "increase"?', options:['decline','rise','pause'], correct:1 }] },
+        { id:'c2l2', title:'Writing Task 1', video:'dQw4w9WgXcQ', materials:'Структура описания графиков и диаграмм.', quiz:[{ q:'Какое время чаще используется при описании графика?', options:['Present','Past','Future'], correct:0 },{ q:'Writing Task 1 описывает', options:['эссе-мнение','график/диаграмму','рассказ'], correct:1 }] },
+        { id:'c2l3', title:'Writing Task 2', video:'dQw4w9WgXcQ', materials:'Структура эссе-аргумента: введение, аргументы, заключение.', quiz:[{ q:'Сколько абзацев минимум в эссе Task 2?', options:['2','4','1'], correct:1 },{ q:'Заключение должно', options:['вводить новую тему','повторять аргументы','быть длиннее введения'], correct:1 }] },
+        { id:'c2l4', title:'Speaking Practice', video:'dQw4w9WgXcQ', materials:'Темы для устной части и советы по произношению.', quiz:[{ q:'Что такое IELTS?', options:['тест по английскому','школа','учебник'], correct:0 },{ q:'Speaking part 2 длится около', options:['1 минуты','2 минут','10 минут'], correct:1 }] }
+      ]},
+      { id:'c3', title:'Основы программирования (Python)', level:'Средний', tags:['IT','STEM'], description:'Введение в Python для начинающих.', lessons: [
+        { id:'c3l1', title:'Переменные и типы', video:'dQw4w9WgXcQ', materials:'Конспект: int, str, float, bool в Python.', quiz:[{ q:'Какая команда вывода в Python?', options:['print','echo','log'], correct:0 },{ q:'Тип данных для текста', options:['int','str','bool'], correct:1 }] },
+        { id:'c3l2', title:'Условные операторы', video:'dQw4w9WgXcQ', materials:'Конспект: if / elif / else.', quiz:[{ q:'Что делает if?', options:['цикл','условие','функция'], correct:1 },{ q:'elif означает', options:['иначе если','иначе','цикл'], correct:0 }] },
+        { id:'c3l3', title:'Циклы for и while', video:'dQw4w9WgXcQ', materials:'Конспект: разница между for и while.', quiz:[{ q:'Какой цикл выполняется, пока условие истинно?', options:['for','while','do-while'], correct:1 },{ q:'for обычно используется для', options:['перебора последовательности','условий','функций'], correct:0 }] },
+        { id:'c3l4', title:'Списки и функции', video:'dQw4w9WgXcQ', materials:'Конспект: списки, def, return.', quiz:[{ q:'Как создать список в Python?', options:['[]','{}','()'], correct:0 },{ q:'Ключевое слово для функции', options:['func','def','function'], correct:1 }] }
+      ]},
+      { id:'c4', title:'Подготовка к SAT Math', level:'Продвинутый', tags:['Поступление','STEM'], description:'Интенсив по математической части SAT для поступления в зарубежные вузы.', lessons: [
+        { id:'c4l1', title:'Algebra Review', video:'dQw4w9WgXcQ', materials:'Повторение алгебраических преобразований и систем уравнений.', quiz:[{ q:'Если 3x=12, то x=', options:['3','4','5'], correct:1 },{ q:'(x+2)² = ', options:['x²+4','x²+4x+4','x²+2x+4'], correct:1 }] },
+        { id:'c4l2', title:'Geometry & Trigonometry', video:'dQw4w9WgXcQ', materials:'Площади фигур, теорема Пифагора, базовая тригонометрия.', quiz:[{ q:'sin(90°) = ', options:['0','1','-1'], correct:1 },{ q:'Площадь круга = ', options:['πr','πr²','2πr'], correct:1 }] },
+        { id:'c4l3', title:'Problem Solving & Data Analysis', video:'dQw4w9WgXcQ', materials:'Работа с таблицами, процентами и статистикой в задачах SAT.', quiz:[{ q:'25% от 80 = ', options:['15','20','25'], correct:1 },{ q:'Среднее чисел 2,4,6 = ', options:['3','4','5'], correct:1 }] },
+        { id:'c4l4', title:'Test Strategies', video:'dQw4w9WgXcQ', materials:'Тайм-менеджмент и стратегии угадывания на экзамене.', quiz:[{ q:'Стоит ли пропускать сложные вопросы и возвращаться позже?', options:['да','нет','неважно'], correct:0 },{ q:'SAT Math состоит из', options:['только with calculator','calculator + no-calculator секций','устной части'], correct:1 }] }
+      ]},
+      { id:'c5', title:'Финансовая грамотность и предпринимательство', level:'Начальный', tags:['Бизнес','Финансы'], description:'Основы бюджета, инвестирования и создания своего первого проекта.', lessons: [
+        { id:'c5l1', title:'Бюджет и сбережения', video:'dQw4w9WgXcQ', materials:'Как составить личный бюджет и начать откладывать.', quiz:[{ q:'Что такое бюджет?', options:['план доходов и расходов','вид налога','банковский счёт'], correct:0 },{ q:'Подушка безопасности нужна для', options:['покупок','непредвиденных расходов','инвестиций'], correct:1 }] },
+        { id:'c5l2', title:'Основы инвестирования', video:'dQw4w9WgXcQ', materials:'Акции, облигации и понятие риска.', quiz:[{ q:'Акция — это', options:['доля в компании','вид кредита','налог'], correct:0 },{ q:'Высокая доходность обычно связана с', options:['низким риском','высоким риском','отсутствием риска'], correct:1 }] },
+        { id:'c5l3', title:'Бизнес-модель', video:'dQw4w9WgXcQ', materials:'Canvas бизнес-модели: ценностное предложение, клиенты, доход.', quiz:[{ q:'Что описывает Value Proposition?', options:['ценность для клиента','расходы','юридическую форму'], correct:0 },{ q:'Целевая аудитория — это', options:['конкуренты','те, кому продукт нужен','инвесторы'], correct:1 }] },
+        { id:'c5l4', title:'Презентация проекта', video:'dQw4w9WgXcQ', materials:'Структура питча: проблема → решение → рынок → команда.', quiz:[{ q:'Питч обычно начинается с', options:['команды','проблемы','финансов'], correct:1 },{ q:'Сколько слайдов в коротком питче?', options:['1-3','8-12','30+'], correct:1 }] }
+      ]}
+    ]
+  };
+}
+
+let data = loadData();
+
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try { return JSON.parse(raw); } catch (e) { /* fall through */ }
+  }
+  const def = getDefaultData();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+  return def;
+}
+function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2,5); }
+
+/* ============================================================
+   TOASTS & MODALS
+   ============================================================ */
+function toast(msg, type) {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  const icon = type === 'error' ? 'fa-circle-exclamation' : (type === 'success' ? 'fa-circle-check' : 'fa-circle-info');
+  el.innerHTML = `<i class="fas ${icon}"></i> ${msg}`;
+  c.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-16px)';
+    setTimeout(() => el.remove(), 250);
+  }, 3200);
+}
+function openModal(html) {
+  document.getElementById('appModalBody').innerHTML = html;
+  document.getElementById('appModal').classList.add('active');
+}
+function closeModal() { document.getElementById('appModal').classList.remove('active'); }
+document.getElementById('appModal').addEventListener('click', (e) => { if (e.target.id === 'appModal') closeModal(); });
+
+function showFieldError(id, show) {
+  const el = document.getElementById('err-' + id);
+  if (el) el.classList.toggle('show', !!show);
+  const input = document.getElementById(id);
+  if (input) input.classList.toggle('invalid', !!show);
+}
+
+/* ============================================================
+   USERS / AUTH
+   ============================================================ */
+function getCurrentUser() {
+  if (!data.currentUserId) return null;
+  return data.users.find(u => u.id === data.currentUserId) || null;
+}
+function setCurrentUser(user) {
+  data.currentUserId = user ? user.id : null;
+  saveData();
+  updateUI();
+}
+function getUserPoints(user) {
+  let pts = 0;
+  const progress = user.progress || {};
+  Object.values(progress).forEach(courseProg => {
+    pts += (courseProg.completed || []).length * 10;
+  });
+  return pts;
+}
+function getUserProgress(userId) {
+  const user = data.users.find(u => u.id === userId);
+  return user ? (user.progress || {}) : {};
+}
+function updateUserProgress(userId, courseId, lessonId) {
+  const user = data.users.find(u => u.id === userId);
+  if (!user) return;
+  if (!user.progress) user.progress = {};
+  if (!user.progress[courseId]) user.progress[courseId] = { completed: [] };
+  if (!user.progress[courseId].completed.includes(lessonId)) {
+    user.progress[courseId].completed.push(lessonId);
+  }
+  saveData();
+}
+function getCourseProgress(userId, courseId) {
+  const p = getUserProgress(userId);
+  const course = data.courses.find(c => c.id === courseId);
+  const total = course ? course.lessons.length : 0;
+  if (!p[courseId]) return { completed: [], total };
+  return { completed: p[courseId].completed || [], total };
+}
+function isLessonCompleted(userId, courseId, lessonId) {
+  if (!userId) return false;
+  const p = getUserProgress(userId);
+  if (!p[courseId]) return false;
+  return p[courseId].completed.includes(lessonId);
+}
+
+/* ============================================================
+   AUTH MODAL
+   ============================================================ */
+function openAuthModal() {
+  document.getElementById('authModal').classList.add('active');
+  if (data.users.length > 0) { switchAuthTab('login'); } else { switchAuthTab('register'); }
+  populateLoginSelect();
+}
+function closeAuthModal() { document.getElementById('authModal').classList.remove('active'); }
+document.getElementById('authModal').addEventListener('click', (e) => { if (e.target.id === 'authModal') closeAuthModal(); });
+
+function switchAuthTab(tab) {
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('registerTab').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('loginTab').style.display = tab === 'login' ? 'block' : 'none';
+}
+document.getElementById('tabRegister').addEventListener('click', () => switchAuthTab('register'));
+document.getElementById('tabLogin').addEventListener('click', () => switchAuthTab('login'));
+document.getElementById('joinBtn').addEventListener('click', openAuthModal);
+
+function populateLoginSelect() {
+  const sel = document.getElementById('loginUserSelect');
+  if (data.users.length === 0) {
+    sel.innerHTML = '';
+    sel.style.display = 'none';
+    showFieldError('loginUser', true);
+    document.getElementById('loginSubmit').disabled = true;
+  } else {
+    sel.style.display = 'block';
+    showFieldError('loginUser', false);
+    document.getElementById('loginSubmit').disabled = false;
+    sel.innerHTML = data.users.map(u => `<option value="${u.id}">${u.name} — ${u.grade} класс</option>`).join('');
+  }
+}
+
+document.querySelectorAll('#onbInterests .chip, #onbGoals .chip').forEach(chip => {
+  chip.addEventListener('click', function() { this.classList.toggle('active'); });
+});
+
+document.getElementById('onbSubmit').addEventListener('click', () => {
+  const name = document.getElementById('onbName').value.trim();
+  const grade = document.getElementById('onbGrade').value;
+  const interests = [...document.querySelectorAll('#onbInterests .chip.active')].map(el => el.dataset.value);
+  const goals = [...document.querySelectorAll('#onbGoals .chip.active')].map(el => el.dataset.value);
+
+  let valid = true;
+  if (name.length < 2) { showFieldError('onbName', true); valid = false; } else showFieldError('onbName', false);
+  if (interests.length === 0) { showFieldError('onbInterests', true); valid = false; } else showFieldError('onbInterests', false);
+  if (goals.length === 0) { showFieldError('onbGoals', true); valid = false; } else showFieldError('onbGoals', false);
+  if (!valid) return;
+
+  const user = {
+    id: generateId(),
+    name, grade: parseInt(grade),
+    interests, goals,
+    saved: [],
+    progress: {},
+    createdAt: new Date().toISOString()
+  };
+  data.users.push(user);
+  setCurrentUser(user);
+  closeAuthModal();
+  document.getElementById('onbName').value = '';
+  document.querySelectorAll('#onbInterests .chip, #onbGoals .chip').forEach(c => c.classList.remove('active'));
+  navigate('main');
+  toast(`Добро пожаловать, ${user.name}! 🎉`, 'success');
+});
+
+document.getElementById('loginSubmit').addEventListener('click', () => {
+  const id = document.getElementById('loginUserSelect').value;
+  const user = data.users.find(u => u.id === id);
+  if (!user) return;
+  setCurrentUser(user);
+  closeAuthModal();
+  navigate('dashboard');
+  toast(`С возвращением, ${user.name}! 👋`, 'success');
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  setCurrentUser(null);
+  navigate('main');
+  toast('Вы вышли из системы');
+});
+
+/* ============================================================
+   NAVIGATION + HAMBURGER
+   ============================================================ */
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('nav a[data-page]').forEach(a => a.classList.remove('active'));
+  const link = document.querySelector(`nav a[data-page="${page}"]`);
+  if (link) link.classList.add('active');
+  document.getElementById('dashboardLink').style.display = getCurrentUser() ? 'inline-block' : 'none';
+  if (page === 'catalog') renderCatalog();
+  if (page === 'courses') renderCourses();
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'main') { renderMainRecommendations(); renderHeroPath(); }
+  if (page === 'leaderboard') renderLeaderboard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Close mobile menu
+  document.getElementById('mainNav').classList.remove('open');
+}
+document.querySelectorAll('nav a[data-page]').forEach(a => {
+  a.addEventListener('click', (e) => { e.preventDefault(); navigate(a.dataset.page); });
+});
+document.getElementById('hamburgerBtn').addEventListener('click', () => {
+  document.getElementById('mainNav').classList.toggle('open');
+});
+
+/* ============================================================
+   RECOMMENDATION ENGINE
+   ============================================================ */
+function scoreOpportunity(opp, interests) {
+  if (!interests || interests.length === 0) return 0;
+  return (opp.tags || []).filter(t => interests.includes(t)).length;
+}
+function recommendedOpportunities(user, limit) {
+  if (!user) return data.opportunities.slice(0, limit);
+  const scored = data.opportunities.map(o => ({ o, s: scoreOpportunity(o, user.interests) }));
+  scored.sort((a, b) => b.s - a.s || new Date(a.o.deadline) - new Date(b.o.deadline));
+  const withScore = scored.filter(x => x.s > 0).map(x => x.o);
+  const fallback = scored.filter(x => x.s === 0).map(x => x.o);
+  return [...withScore, ...fallback].slice(0, limit);
+}
+function recommendedCourses(user, limit) {
+  if (!user) return data.courses.slice(0, limit);
+  const scored = data.courses.map(c => ({ c, s: (c.tags || []).filter(t => user.interests.includes(t)).length }));
+  scored.sort((a, b) => b.s - a.s);
+  return scored.map(x => x.c).slice(0, limit);
+}
+
+/* ============================================================
+   RENDER: MAIN
+   ============================================================ */
+function renderHeroPath() {
+  const user = getCurrentUser();
+  const grades = [8, 9, 10, 11];
+  const userGrade = user ? user.grade : null;
+  document.getElementById('heroPathStrip').innerHTML = grades.map(g => {
+    let cls = '';
+    if (userGrade) {
+      if (g < userGrade) cls = 'done';
+      else if (g === userGrade) cls = 'current';
+    }
+    return `<div class="path-node ${cls}"><div class="circle">${g}</div><label>${g} класс</label></div>`;
+  }).join('');
+  document.getElementById('statOppCount').textContent = data.opportunities.length;
+}
+
+function daysUntil(dateStr) {
+  if (!dateStr) return Infinity;
+  const diff = (new Date(dateStr) - new Date());
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+function renderMainRecommendations() {
+  const container = document.getElementById('mainRecommendations');
+  const user = getCurrentUser();
+  if (!user) {
+    container.innerHTML = '<div class="empty-state">Войдите или зарегистрируйтесь, чтобы получить персональные рекомендации курсов и возможностей.</div>';
+    return;
+  }
+  const opps = recommendedOpportunities(user, 3);
+  const courses = recommendedCourses(user, 1);
+  container.innerHTML = opps.map(o => oppCardHTML(o)).join('') + courses.map(c => courseCardHTML(c)).join('');
+}
+
+/* ============================================================
+   RENDER: CATALOG
+   ============================================================ */
+function renderCatalog() {
+  const grid = document.getElementById('catalogGrid');
+  const search = document.getElementById('catalogSearch').value.toLowerCase();
+  const cat = document.getElementById('filterCategory').value;
+  const grade = document.getElementById('filterGrade').value;
+  const format = document.getElementById('filterFormat').value;
+  const sort = document.getElementById('sortOpp').value;
+
+  let list = data.opportunities.filter(o => {
+    if (search && !o.title.toLowerCase().includes(search) && !o.description.toLowerCase().includes(search)) return false;
+    if (cat && o.category !== cat) return false;
+    if (format && o.format !== format) return false;
+    if (grade) {
+      const req = o.requirements.toLowerCase();
+      if (!req.includes(grade)) return false;
+    }
+    return true;
+  });
+  if (sort === 'deadline') { list = [...list].sort((a, b) => new Date(a.deadline) - new Date(b.deadline)); }
+
+  document.getElementById('catalogCount').textContent = `${list.length} результатов`;
+  grid.innerHTML = list.map(o => oppCardHTML(o)).join('') || '<div class="empty-state">Ничего не найдено. Попробуйте изменить фильтры.</div>';
+}
+
+function oppCardHTML(o) {
+  const user = getCurrentUser();
+  const saved = user && user.saved && user.saved.includes(o.id);
+  const dleft = daysUntil(o.deadline);
+  const soon = dleft >= 0 && dleft <= 10;
+  return `
+    <div class="card">
+      <h3>${o.title}</h3>
+      <div><span class="tag">${o.category}</span><span class="tag format">${o.format}</span>${soon ? '<span class="tag soon">скоро дедлайн</span>' : ''}</div>
+      <div class="meta">Дедлайн: ${o.deadline || 'не указан'}</div>
+      <p class="desc">${o.description}</p>
+      <div class="reqs">📋 ${o.requirements}</div>
+      <div class="actions">
+        <button class="secondary apply-btn" onclick="openOppDetail('${o.id}')">Подробнее</button>
+        <button class="save-btn ${saved ? 'saved' : ''}" onclick="toggleSave('${o.id}')"><i class="fas fa-heart"></i></button>
+      </div>
+    </div>`;
+}
+
+function openOppDetail(id) {
+  const o = data.opportunities.find(x => x.id === id);
+  if (!o) return;
+  const user = getCurrentUser();
+  const saved = user && user.saved && user.saved.includes(o.id);
+  openModal(`
+    <h2>${o.title}</h2>
+    <div style="margin:10px 0;"><span class="tag">${o.category}</span><span class="tag format">${o.format}</span></div>
+    <p class="mono" style="color:var(--text-secondary); margin-bottom:10px;">Дедлайн: ${o.deadline}</p>
+    <p style="margin-bottom:14px;">${o.description}</p>
+    <div class="reqs" style="margin-bottom:18px;">📋 Требования: ${o.requirements}</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="${o.link}" target="_blank"><button class="accent">Подать заявку <i class="fas fa-arrow-up-right-from-square"></i></button></a>
+      <button class="secondary" onclick="toggleSave('${o.id}'); openOppDetail('${o.id}');"><i class="fas fa-heart"></i> ${saved ? 'Убрать из сохранённых' : 'Сохранить'}</button>
+    </div>
+  `);
+}
+
+function toggleSave(id) {
+  const user = getCurrentUser();
+  if (!user) { toast('Пожалуйста, войдите или зарегистрируйтесь', 'error'); openAuthModal(); return; }
+  if (!user.saved) user.saved = [];
+  const idx = user.saved.indexOf(id);
+  if (idx > -1) { user.saved.splice(idx, 1); toast('Удалено из сохранённых'); }
+  else { user.saved.push(id); toast('Сохранено ❤️', 'success'); }
+  saveData();
+  renderCatalog();
+  renderMainRecommendations();
+  if (document.getElementById('page-dashboard').classList.contains('active')) renderDashboard();
+}
+
+document.getElementById('catalogSearch').addEventListener('input', renderCatalog);
+document.getElementById('filterCategory').addEventListener('change', renderCatalog);
+document.getElementById('filterGrade').addEventListener('change', renderCatalog);
+document.getElementById('filterFormat').addEventListener('change', renderCatalog);
+document.getElementById('sortOpp').addEventListener('change', renderCatalog);
+document.getElementById('clearFilters').addEventListener('click', () => {
+  document.getElementById('catalogSearch').value = '';
+  document.getElementById('filterCategory').value = '';
+  document.getElementById('filterGrade').value = '';
+  document.getElementById('filterFormat').value = '';
+  document.getElementById('sortOpp').value = 'default';
+  renderCatalog();
+});
+
+function populateFilters() {
+  const sel = document.getElementById('filterCategory');
+  const current = sel.value;
+  const cats = [...new Set(data.opportunities.map(o => o.category))];
+  sel.innerHTML = '<option value="">Все категории</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+  sel.value = current;
+}
+
+/* ============================================================
+   RENDER: COURSES
+   ============================================================ */
+function courseCardHTML(c) {
+  const user = getCurrentUser();
+  const p = user ? getCourseProgress(user.id, c.id) : { completed: [], total: c.lessons.length };
+  const perc = p.total ? Math.round((p.completed.length / p.total) * 100) : 0;
+  return `
+    <div class="card">
+      <h3>${c.title}</h3>
+      <div><span class="tag course-level">${c.level}</span></div>
+      <p class="desc">${c.description}</p>
+      ${user ? `<div class="progress-bar"><div class="fill" style="width:${perc}%"></div></div><div class="meta">${perc}% пройдено</div>` : ''}
+      <div style="margin-top:12px;"><button class="secondary" onclick="navigate('courses'); openCourse('${c.id}');">Подробнее</button></div>
+    </div>`;
+}
+
+function renderCourses() {
+  document.getElementById('coursesList').innerHTML = data.courses.map(c => courseCardHTML(c)).join('');
+  document.getElementById('coursesList').style.display = 'grid';
+  document.getElementById('courseDetail').style.display = 'none';
+}
+
+function openCourse(courseId) {
+  const course = data.courses.find(c => c.id === courseId);
+  if (!course) return;
+  document.getElementById('coursesList').style.display = 'none';
+  document.getElementById('courseDetail').style.display = 'block';
+  const user = getCurrentUser();
+  const progress = user ? getCourseProgress(user.id, courseId) : { completed: [], total: course.lessons.length };
+  const perc = course.lessons.length ? Math.round((progress.completed.length / course.lessons.length) * 100) : 0;
+
+  let html = `<h2>${course.title}</h2><p style="color:var(--text-secondary); margin:8px 0;">${course.description}</p><span class="tag course-level">${course.level}</span>`;
+  if (user) {
+    html += `<div class="progress-bar"><div class="fill" style="width:${perc}%"></div></div><p class="mono" style="font-size:.85rem;">${progress.completed.length}/${course.lessons.length} уроков пройдено</p>`;
+  } else {
+    html += `<div class="empty-state" style="margin-top:14px;">Войдите, чтобы отслеживать прогресс и проходить тесты.</div>`;
+  }
+
+  course.lessons.forEach((lesson, idx) => {
+    const done = user ? isLessonCompleted(user.id, courseId, lesson.id) : false;
+    html += `<div class="lesson-row">
+      <h4>${idx+1}. ${lesson.title} ${done ? '<i class="fas fa-circle-check" style="color:var(--mint)"></i>' : ''}</h4>
+      <div class="lesson-btns">
+        <button class="secondary small" onclick="showVideo('${lesson.video}','${lesson.title.replace(/'/g,"")}')">▶ Видео</button>
+        <button class="secondary small" onclick="showMaterial('${lesson.id}','${courseId}')">📄 Материалы</button>
+        ${user && !done ? `<button class="small" onclick="takeQuiz('${courseId}','${lesson.id}')">📝 Пройти тест</button>` : ''}
+      </div>
+    </div>`;
+  });
+
+  if (user && progress.completed.length === course.lessons.length) {
+    html += `<div style="margin-top:20px; background:var(--mint-soft); padding:20px; border-radius:var(--radius); text-align:center;">
+      <h3>🎉 Поздравляем! Вы завершили курс «${course.title}»</h3>
+      <button class="accent" style="margin-top:10px;" onclick="showCertificate('${course.title}')">Получить сертификат</button>
+    </div>`;
+  }
+  document.getElementById('courseDetailContent').innerHTML = html;
+}
+function closeCourseDetail() { renderCourses(); }
+
+function showVideo(videoId, title) {
+  openModal(`<h2>${title}</h2><div class="video-frame" style="margin-top:14px;"><iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe></div>`);
+}
+function showMaterial(lessonId, courseId) {
+  const course = data.courses.find(c => c.id === courseId);
+  const lesson = course.lessons.find(l => l.id === lessonId);
+  openModal(`<h2>📄 ${lesson.title}</h2><p style="margin-top:12px; color:var(--text-secondary);">${lesson.materials}</p>`);
+}
+
+function takeQuiz(courseId, lessonId) {
+  const course = data.courses.find(c => c.id === courseId);
+  const lesson = course.lessons.find(l => l.id === lessonId);
+  if (!lesson || !lesson.quiz || lesson.quiz.length === 0) { toast('Для этого урока пока нет теста', 'error'); return; }
+  let html = `<h2>📝 Тест: ${lesson.title}</h2>`;
+  lesson.quiz.forEach((q, qi) => {
+    html += `<div class="quiz-q"><strong>${qi+1}. ${q.q}</strong>`;
+    q.options.forEach((opt, oi) => {
+      html += `<label class="opt"><input type="radio" name="quizq${qi}" value="${oi}"> ${opt}</label>`;
+    });
+    html += `</div>`;
+  });
+  html += `<button id="quizSubmitBtn" style="width:100%; margin-top:10px;">Проверить ответы</button><div id="quizResult" style="margin-top:10px; font-weight:600;"></div>`;
+  openModal(html);
+  document.getElementById('quizSubmitBtn').addEventListener('click', () => {
+    let correctCount = 0;
+    let answeredAll = true;
+    lesson.quiz.forEach((q, qi) => {
+      const sel = document.querySelector(`input[name="quizq${qi}"]:checked`);
+      if (!sel) { answeredAll = false; return; }
+      if (parseInt(sel.value) === q.correct) correctCount++;
+    });
+    if (!answeredAll) { document.getElementById('quizResult').innerHTML = '<span style="color:var(--danger)">Ответьте на все вопросы.</span>'; return; }
+    if (correctCount === lesson.quiz.length) {
+      document.getElementById('quizResult').innerHTML = '<span style="color:var(--mint)">✅ Все ответы верны! Урок засчитан.</span>';
+      const user = getCurrentUser();
+      if (user) {
+        updateUserProgress(user.id, courseId, lessonId);
+        setTimeout(() => { closeModal(); openCourse(courseId); renderDashboard(); toast('Урок пройден! +10 баллов 🎉', 'success'); }, 900);
+      }
+    } else {
+      document.getElementById('quizResult').innerHTML = `<span style="color:var(--danger)">❌ Правильно: ${correctCount}/${lesson.quiz.length}. Попробуйте ещё раз.</span>`;
+    }
+  });
+}
+
+function showCertificate(courseTitle) {
+  const user = getCurrentUser();
+  if (!user) return;
+  openModal(`
+    <div class="certificate certificate-print">
+      <div class="seal">🎓</div>
+      <h2>Сертификат о завершении курса</h2>
+      <div class="name">${user.name}</div>
+      <p>успешно завершил(а) курс</p>
+      <h3 style="margin:8px 0;">«${courseTitle}»</h3>
+      <div class="meta">Mentoria Hub · ${new Date().toLocaleDateString('ru-RU')}</div>
+    </div>
+    <button style="width:100%; margin-top:16px;" onclick="window.print()"><i class="fas fa-print"></i> Распечатать / Сохранить PDF</button>
+  `);
+}
+
+/* ============================================================
+   RENDER: LEADERBOARD
+   ============================================================ */
+const MOCK_LEADERBOARD = [
+  { name: 'Аружан К.', points: 180 },
+  { name: 'Тимур С.', points: 150 },
+  { name: 'Дана Б.', points: 120 },
+  { name: 'Алишер М.', points: 90 },
+  { name: 'Мадина Е.', points: 60 }
+];
+function renderLeaderboard() {
+  const user = getCurrentUser();
+  const real = data.users.map(u => ({ name: u.name, points: getUserPoints(u), id: u.id }));
+  const combined = [...MOCK_LEADERBOARD, ...real].sort((a, b) => b.points - a.points);
+  const html = combined.map((entry, idx) => {
+    const isMe = user && entry.id === user.id;
+    const rankClass = idx < 3 ? 'top' : '';
+    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : (idx + 1);
+    return `<div class="leaderboard-row ${isMe ? 'me' : ''}">
+      <div class="rank ${rankClass}">${medal}</div>
+      <div class="name">${entry.name}${isMe ? ' (вы)' : ''}</div>
+      <div class="pts">${entry.points} баллов</div>
+    </div>`;
+  }).join('');
+  document.getElementById('leaderboardList').innerHTML = html;
+}
+
+/* ============================================================
+   RENDER: DASHBOARD
+   ============================================================ */
+function renderDashboard() {
+  const user = getCurrentUser();
+  if (!user) {
+    document.getElementById('dashboardGreeting').textContent = I18N[currentLang]['dash.guest'];
+    document.querySelector('#page-dashboard .dashboard-grid').style.display = 'none';
+    return;
+  }
+  document.querySelector('#page-dashboard .dashboard-grid').style.display = 'grid';
+  document.getElementById('dashboardGreeting').textContent = `Привет, ${user.name}! 👋 (${getUserPoints(user)} баллов)`;
+
+  let progHtml = '';
+  data.courses.forEach(c => {
+    const p = getCourseProgress(user.id, c.id);
+    if (p.completed.length === 0) return;
+    const perc = c.lessons.length ? Math.round((p.completed.length / c.lessons.length) * 100) : 0;
+    progHtml += `<div style="margin-bottom:12px;"><div class="mini-row" style="border-bottom:none; padding-bottom:4px;"><strong>${c.title}</strong><span class="mono">${perc}%</span></div><div class="progress-bar"><div class="fill" style="width:${perc}%"></div></div></div>`;
+  });
+  document.getElementById('dashboardProgress').innerHTML = progHtml || '<div class="empty-state">Вы ещё не начали курсы. <a href="#" onclick="navigate(\'courses\')">Перейти к курсам →</a></div>';
+
+  const saved = (user.saved || []).map(id => data.opportunities.find(o => o.id === id)).filter(Boolean);
+  document.getElementById('dashboardSaved').innerHTML = saved.length
+    ? saved.map(o => `<div class="mini-row"><span>${o.title}</span><button class="ghost small" onclick="toggleSave('${o.id}')"><i class="fas fa-times"></i></button></div>`).join('')
+    : '<div class="empty-state">Нет сохранённых возможностей.</div>';
+
+  const deadlines = saved.filter(o => o.deadline).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+  document.getElementById('dashboardDeadlines').innerHTML = deadlines.length
+    ? deadlines.map(o => {
+      const d = daysUntil(o.deadline);
+      return `<div class="mini-row"><span>${o.title}</span><span class="${d <= 10 ? 'deadline-soon' : 'mono'}">${o.deadline}</span></div>`;
+    }).join('')
+    : '<div class="empty-state">Нет ближайших дедлайнов.</div>';
+
+  const recOpps = recommendedOpportunities(user, 3);
+  const recCourses = recommendedCourses(user, 1);
+  document.getElementById('dashboardRecommendations').innerHTML = recOpps.map(o => oppCardHTML(o)).join('') + recCourses.map(c => courseCardHTML(c)).join('');
+
+  renderRoadmap(user);
+}
+
+function renderRoadmap(user) {
+  const stops = [
+    { grade: 8, items: ['Определи интересы и попробуй 1-2 курса Mentoria','Участвуй в школьных конкурсах и хакатонах для начинающих'] },
+    { grade: 9, items: ['Углублённое изучение профильных предметов','Первые олимпиады по выбранному направлению', user.goals.includes('Подготовка к ЕНТ/СОЧ') ? 'Начни готовиться к ЕНТ/СОЧ заранее' : 'Развивай навыки через курсы Mentoria'] },
+    { grade: 10, items: [user.goals.includes('Поступление за рубеж') ? 'Сдай IELTS/TOEFL или начни подготовку к SAT' : 'Выбери 2-3 курса под целевую специальность', 'Стажировка или летняя школа по интересам', 'Сформируй портфолио достижений'] },
+    { grade: 11, items: [user.goals.includes('Поступление за рубеж') ? 'Подай документы в зарубежные вузы и на стипендии' : 'Подготовка к экзаменам и подача документов в вузы', 'Финальные олимпиады и конкурсы для портфолио', 'Получи сертификаты по пройденным курсам Mentoria'] }
+  ];
+  const html = stops.map(s => {
+    let cls = '';
+    if (s.grade < user.grade) cls = 'complete';
+    else if (s.grade === user.grade) cls = 'active';
+    return `<div class="roadmap-stop ${cls}"><h4>${s.grade} класс</h4><ul>${s.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+  }).join('');
+  document.getElementById('roadmapContainer').innerHTML = html;
+}
+
+/* ============================================================
+   ICS EXPORT (улучшено: добавлено время и описание)
+   ============================================================ */
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function toIcsDateTime(dateStr) {
+  const d = new Date(dateStr);
+  return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T000000`;
+}
+function downloadICS(events, filename) {
+  let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Mentoria Hub//RU\r\n';
+  events.forEach(ev => {
+    ics += 'BEGIN:VEVENT\r\n';
+    ics += `UID:${generateId()}@mentoriahub\r\n`;
+    ics += `DTSTAMP:${toIcsDateTime(new Date())}\r\n`;
+    ics += `DTSTART:${toIcsDateTime(ev.date)}\r\n`;
+    ics += `SUMMARY:${ev.title}\r\n`;
+    ics += `DESCRIPTION:Дедлайн заявки — Mentoria Hub\\n${ev.description || ''}\r\n`;
+    ics += 'END:VEVENT\r\n';
+  });
+  ics += 'END:VCALENDAR';
+  const blob = new Blob([ics], { type: 'text/calendar' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+document.getElementById('icsExportBtn').addEventListener('click', () => {
+  const user = getCurrentUser();
+  if (!user) return;
+  const saved = (user.saved || []).map(id => data.opportunities.find(o => o.id === id)).filter(o => o && o.deadline);
+  if (saved.length === 0) { toast('Нет сохранённых дедлайнов для экспорта', 'error'); return; }
+  downloadICS(saved.map(o => ({ title: o.title, date: o.deadline, description: o.description })), 'mentoria_deadlines.ics');
+  toast('Файл .ics скачан 📅', 'success');
+});
+
+/* ============================================================
+   ADMIN PANEL (улучшено: добавлены теги, валидация, уведомления)
+   ============================================================ */
+document.getElementById('adminLoginBtn').addEventListener('click', () => {
+  const u = document.getElementById('adminUser').value;
+  const p = document.getElementById('adminPass').value;
+  if (u === 'admin' && p === 'mentoria2026') {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    document.getElementById('adminError').textContent = '';
+    renderAdminStats(); renderAdminLists();
+  } else {
+    document.getElementById('adminError').textContent = 'Неверный логин или пароль';
+  }
+});
+document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+  document.getElementById('adminLogin').style.display = 'flex';
+  document.getElementById('adminPanel').style.display = 'none';
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+});
+
+function renderAdminStats() {
+  document.getElementById('adminStats').innerHTML = `
+    <span>👥 Пользователей: <strong>${data.users.length}</strong></span>
+    <span>📚 Возможностей: <strong>${data.opportunities.length}</strong></span>
+    <span>📖 Курсов: <strong>${data.courses.length}</strong></span>
+    <span>🏆 Суммарно баллов у учеников: <strong>${data.users.reduce((s, u) => s + getUserPoints(u), 0)}</strong></span>
+  `;
+}
+function renderAdminLists() {
+  document.getElementById('adminOppList').innerHTML = data.opportunities.map(o => `
+    <div class="admin-row"><span>${o.title} <span class="mono" style="color:var(--text-secondary)">(${o.deadline})</span></span>
+      <div><button class="secondary small" onclick="editOpportunity('${o.id}')">✏️</button> <button class="secondary small" onclick="deleteOpportunity('${o.id}')">🗑️</button></div>
+    </div>`).join('') || 'Нет возможностей.';
+  document.getElementById('adminCourseList').innerHTML = data.courses.map(c => `
+    <div class="admin-row"><span>${c.title} <span class="mono" style="color:var(--text-secondary)">(${c.lessons.length} уроков)</span></span>
+      <div><button class="secondary small" onclick="editCourse('${c.id}')">✏️</button> <button class="secondary small" onclick="deleteCourse('${c.id}')">🗑️</button></div>
+    </div>`).join('') || 'Нет курсов.';
+}
+
+function validateOppForm() {
+  let valid = true;
+  const title = document.getElementById('oppTitle').value.trim();
+  const deadline = document.getElementById('oppDeadline').value;
+  const desc = document.getElementById('oppDesc').value.trim();
+  if (title.length < 3) { showFieldError('oppTitle', true); valid = false; } else showFieldError('oppTitle', false);
+  if (!deadline) { showFieldError('oppDeadline', true); valid = false; } else showFieldError('oppDeadline', false);
+  if (desc.length < 5) { showFieldError('oppDesc', true); valid = false; } else showFieldError('oppDesc', false);
+  return valid;
+}
+
+document.getElementById('adminAddOppBtn').addEventListener('click', () => {
+  document.getElementById('adminOppForm').style.display = 'block';
+  document.getElementById('adminOppForm').dataset.mode = 'add';
+  ['oppTitle','oppDeadline','oppDesc','oppRequirements','oppLink'].forEach(id => { document.getElementById(id).value = ''; showFieldError(id, false); });
+  document.getElementById('oppSaveBtn').onclick = saveNewOpportunity;
+});
+function saveNewOpportunity() {
+  if (!validateOppForm()) return;
+  const newOpp = {
+    id: generateId(),
+    title: document.getElementById('oppTitle').value.trim(),
+    category: document.getElementById('oppCategory').value,
+    format: document.getElementById('oppFormat').value,
+    deadline: document.getElementById('oppDeadline').value,
+    description: document.getElementById('oppDesc').value.trim(),
+    requirements: document.getElementById('oppRequirements').value.trim() || 'Не указано',
+    link: document.getElementById('oppLink').value.trim() || '#',
+    tags: [] // можно добавить теги вручную, если нужно
+  };
+  data.opportunities.push(newOpp);
+  saveData();
+  document.getElementById('adminOppForm').style.display = 'none';
+  renderAdminStats(); renderAdminLists(); populateFilters();
+  toast('Возможность добавлена', 'success');
+}
+function deleteOpportunity(id) {
+  if (!confirm('Удалить эту возможность?')) return;
+  data.opportunities = data.opportunities.filter(o => o.id !== id);
+  saveData(); renderAdminLists(); renderAdminStats(); populateFilters();
+  toast('Удалено');
+}
+function editOpportunity(id) {
+  const opp = data.opportunities.find(o => o.id === id);
+  if (!opp) return;
+  document.getElementById('adminOppForm').style.display = 'block';
+  document.getElementById('oppTitle').value = opp.title;
+  document.getElementById('oppCategory').value = opp.category;
+  document.getElementById('oppFormat').value = opp.format;
+  document.getElementById('oppDeadline').value = opp.deadline || '';
+  document.getElementById('oppDesc').value = opp.description;
+  document.getElementById('oppRequirements').value = opp.requirements;
+  document.getElementById('oppLink').value = opp.link;
+  document.getElementById('oppSaveBtn').onclick = function() {
+    if (!validateOppForm()) return;
+    Object.assign(opp, {
+      title: document.getElementById('oppTitle').value.trim(),
+      category: document.getElementById('oppCategory').value,
+      format: document.getElementById('oppFormat').value,
+      deadline: document.getElementById('oppDeadline').value,
+      description: document.getElementById('oppDesc').value.trim(),
+      requirements: document.getElementById('oppRequirements').value.trim() || 'Не указано',
+      link: document.getElementById('oppLink').value.trim() || '#'
+    });
+    saveData();
+    document.getElementById('adminOppForm').style.display = 'none';
+    renderAdminLists(); renderAdminStats(); populateFilters();
+    toast('Изменения сохранены', 'success');
+  };
+}
+
+function lessonEditRow(lesson) {
+  const l = lesson || { title: '', video: 'dQw4w9WgXcQ', materials: '', quiz: [] };
+  const q = (l.quiz && l.quiz[0]) || { q: '', options: ['', '', ''], correct: 0 };
+  const div = document.createElement('div');
+  div.className = 'lesson-edit';
+  div.innerHTML = `
+    <input placeholder="Название урока *" class="lesson-title" value="${l.title}" />
+    <input placeholder="Video ID (YouTube)" class="lesson-video" value="${l.video}" />
+    <textarea placeholder="Материалы" class="lesson-materials" rows="2">${l.materials}</textarea>
+    <h4>Тестовый вопрос</h4>
+    <div class="qrow">
+      <input placeholder="Вопрос" class="lesson-q" value="${q.q}" />
+      <input placeholder="Варианты через запятую" class="lesson-options" value="${(q.options || []).join(',')}" />
+      <input placeholder="№ верного (0,1,2...)" class="lesson-correct" style="max-width:140px;" value="${q.correct}" />
+    </div>
+    <button type="button" class="secondary small" style="margin-top:8px;" onclick="this.parentElement.remove()">Удалить урок</button>
+  `;
+  return div;
+}
+document.getElementById('addLessonBtn').addEventListener('click', () => {
+  document.getElementById('lessonList').appendChild(lessonEditRow());
+});
+document.getElementById('adminAddCourseBtn').addEventListener('click', () => {
+  document.getElementById('adminCourseForm').style.display = 'block';
+  document.getElementById('adminCourseForm').dataset.mode = 'add';
+  document.getElementById('courseTitle').value = '';
+  document.getElementById('courseDesc').value = '';
+  showFieldError('courseTitle', false); showFieldError('courseDesc', false);
+  document.getElementById('lessonList').innerHTML = '';
+  document.getElementById('lessonList').appendChild(lessonEditRow());
+  document.getElementById('courseSaveBtn').onclick = saveNewCourse;
+});
+
+function collectLessons() {
+  const lessons = [];
+  document.querySelectorAll('#lessonList > div').forEach(div => {
+    const title = div.querySelector('.lesson-title').value.trim();
+    if (!title) return;
+    const video = div.querySelector('.lesson-video').value.trim() || 'dQw4w9WgXcQ';
+    const materials = div.querySelector('.lesson-materials').value.trim() || 'Материалы скоро появятся.';
+    const q = div.querySelector('.lesson-q').value.trim();
+    const opts = div.querySelector('.lesson-options').value.split(',').map(s => s.trim()).filter(Boolean);
+    const correct = parseInt(div.querySelector('.lesson-correct').value);
+    lessons.push({
+      id: generateId(),
+      title, video, materials,
+      quiz: (q && opts.length >= 2 && !isNaN(correct) && correct < opts.length) ? [{ q, options: opts, correct }] : []
+    });
+  });
+  return lessons;
+}
+function validateCourseForm() {
+  let valid = true;
+  if (document.getElementById('courseTitle').value.trim().length < 3) { showFieldError('courseTitle', true); valid = false; } else showFieldError('courseTitle', false);
+  if (document.getElementById('courseDesc').value.trim().length < 5) { showFieldError('courseDesc', true); valid = false; } else showFieldError('courseDesc', false);
+  return valid;
+}
+function saveNewCourse() {
+  if (!validateCourseForm()) return;
+  const lessons = collectLessons();
+  if (lessons.length === 0) { toast('Добавьте хотя бы один урок с названием', 'error'); return; }
+  const newCourse = {
+    id: generateId(),
+    title: document.getElementById('courseTitle').value.trim(),
+    level: document.getElementById('courseLevel').value,
+    description: document.getElementById('courseDesc').value.trim(),
+    tags: [],
+    lessons
+  };
+  data.courses.push(newCourse);
+  saveData();
+  document.getElementById('adminCourseForm').style.display = 'none';
+  renderAdminStats(); renderAdminLists();
+  toast('Курс добавлен', 'success');
+}
+function deleteCourse(id) {
+  if (!confirm('Удалить курс?')) return;
+  data.courses = data.courses.filter(c => c.id !== id);
+  saveData(); renderAdminLists(); renderAdminStats();
+  toast('Курс удалён');
+}
+function editCourse(id) {
+  const course = data.courses.find(c => c.id === id);
+  if (!course) return;
+  document.getElementById('adminCourseForm').style.display = 'block';
+  document.getElementById('courseTitle').value = course.title;
+  document.getElementById('courseLevel').value = course.level;
+  document.getElementById('courseDesc').value = course.description;
+  document.getElementById('lessonList').innerHTML = '';
+  course.lessons.forEach(l => document.getElementById('lessonList').appendChild(lessonEditRow(l)));
+  document.getElementById('courseSaveBtn').onclick = function() {
+    if (!validateCourseForm()) return;
+    const lessons = collectLessons();
+    if (lessons.length === 0) { toast('Добавьте хотя бы один урок', 'error'); return; }
+    course.title = document.getElementById('courseTitle').value.trim();
+    course.level = document.getElementById('courseLevel').value;
+    course.description = document.getElementById('courseDesc').value.trim();
+    course.lessons = lessons;
+    saveData();
+    document.getElementById('adminCourseForm').style.display = 'none';
+    renderAdminLists(); renderAdminStats();
+    toast('Курс обновлён', 'success');
+  };
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+let darkMode = localStorage.getItem('mentoria_theme') === 'dark';
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  document.getElementById('themeToggle').innerHTML = darkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+}
+document.getElementById('themeToggle').addEventListener('click', () => {
+  darkMode = !darkMode;
+  localStorage.setItem('mentoria_theme', darkMode ? 'dark' : 'light');
+  applyTheme();
+});
+
+/* ============================================================
+   AI ASSISTANT
+   ============================================================ */
+document.getElementById('chatToggle').addEventListener('click', () => {
+  const box = document.getElementById('chatBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  if (box.style.display === 'block' && document.getElementById('chatMessages').children.length === 0) {
+    addChatMsg('bot', 'Привет! Я AI-помощник Mentoria 🤖 Спросите меня про рекомендации, дедлайны или прогресс по курсам.');
+  }
+});
+function addChatMsg(role, text) {
+  const el = document.createElement('div');
+  el.className = 'chat-msg ' + role;
+  el.textContent = text;
+  document.getElementById('chatMessages').appendChild(el);
+  document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+}
+function aiReply(msg) {
+  const user = getCurrentUser();
+  const lower = msg.toLowerCase();
+  if (!user) return 'Похоже, вы ещё не зарегистрированы. Нажмите «Войти / Присоединиться» на главной — это займёт меньше минуты!';
+  if (lower.includes('дедлайн') || lower.includes('срок')) {
+    const saved = (user.saved || []).map(id => data.opportunities.find(o => o.id === id)).filter(Boolean).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+    if (saved.length === 0) return 'У вас пока нет сохранённых возможностей с дедлайнами. Загляните в раздел «Возможности» и нажмите ❤️ на интересных карточках.';
+    return `Ближайший дедлайн: «${saved[0].title}» — ${saved[0].deadline}.`;
+  }
+  if (lower.includes('курс')) {
+    const recs = recommendedCourses(user, 1);
+    return `Рекомендую курс «${recs[0].title}» — он соответствует вашим интересам: ${user.interests.join(', ')}.`;
+  }
+  if (lower.includes('прогресс') || lower.includes('баллы')) {
+    return `У вас ${getUserPoints(user)} баллов. Продолжайте проходить уроки и тесты, чтобы подняться в рейтинге!`;
+  }
+  const recs = recommendedOpportunities(user, 1);
+  return `Исходя из ваших интересов (${user.interests.join(', ')}), советую посмотреть «${recs[0].title}» в разделе «Возможности».`;
+}
+document.getElementById('chatSend').addEventListener('click', sendChat);
+document.getElementById('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addChatMsg('user', msg);
+  input.value = '';
+  setTimeout(() => addChatMsg('bot', aiReply(msg)), 350);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function updateUI() {
+  document.getElementById('dashboardLink').style.display = getCurrentUser() ? 'inline-block' : 'none';
+  populateFilters();
+  applyI18n();
+  renderHeroPath();
+  renderMainRecommendations();
+  renderCatalog();
+  renderCourses();
+  if (document.getElementById('page-dashboard').classList.contains('active')) renderDashboard();
+  if (document.getElementById('page-leaderboard').classList.contains('active')) renderLeaderboard();
+}
+applyTheme();
+updateUI();
+console.log('%cMentoria Hub MVP loaded.', 'color:#FF5A36;font-weight:bold;');
+console.log('Admin: admin / mentoria2026');
+</script>
+</body>
+</html>
